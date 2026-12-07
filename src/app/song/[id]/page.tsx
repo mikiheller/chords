@@ -138,26 +138,30 @@ export default function SongPage() {
         {/* Chords */}
         <section
           aria-label="Song tabs"
-          className={`mb-5 bg-background py-2 ${
+          className={`mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-2 bg-background ${
             pinTabs ? "sticky top-0 z-10 shadow-sm" : ""
           }`}
         >
-          <label className="mb-2 flex min-h-8 w-fit cursor-pointer items-center gap-2 text-xs text-muted">
+          <pre
+            className={`min-w-0 font-mono text-xs leading-5 whitespace-pre-wrap text-chord font-bold ${
+              pinTabs ? "max-h-[40dvh] overflow-auto overscroll-contain" : ""
+            }`}
+          >
+            {song.chords.trimEnd()}
+          </pre>
+          <label
+            title="Pin tabs to top"
+            className="flex h-5 cursor-pointer items-center gap-1.5 whitespace-nowrap text-xs text-muted"
+          >
+            Pin
             <input
               type="checkbox"
+              aria-label="Pin tabs to top"
               checked={pinTabs}
               onChange={(event) => setPinTabs(event.target.checked)}
               className="h-4 w-4 accent-accent"
             />
-            Pin tabs to top
           </label>
-          <pre
-            className={`font-mono text-xs leading-5 whitespace-pre-wrap text-chord font-bold ${
-              pinTabs ? "max-h-[40dvh] overflow-auto overscroll-contain" : ""
-            }`}
-          >
-            {song.chords}
-          </pre>
         </section>
 
         {/* Lyrics */}
